@@ -62,5 +62,53 @@ def pipeline_read(file: str | ?, metadata: Mapping<str, str>, configuration?) ->
 
 ```
 
+So, a couple of examples:
+
+``` python
+# Read a CSV file from local filesystem
+
+stream = pipeline_read("data.csv")
+
+```
+
+or from an S3 bucket:
+
+``` python
+# Read a CSV file from S3
+
+stream = pipeline_read("s3://bucket/data.csv")
+
+```
+
+we can also pass a file-like object:
+
+``` python
+# Read a file from a service client
+
+with client.open("data.csv") as f:
+    stream = pipeline_read(f)
+
+```
+
+## Locators
+
+The output of this step is a set of locators. These are basically a reference to a file, and a reference to the data within that file. The data is not read at this point, but the locator should be enough to read the data, including the format of the container.
+
+Now there are probably two use-cases for the output of this step:
+
+1. Pass directly to the next step of a pipeline (e.g. `pipeline_read` -> `pipeline_identify`)
+1. Serialize to form input of a separate pipeline
+
+Why are there two separate models? The first case allows us to chain a pipeline together, and is the most common use-case. The second case allows us to serialize the pipeline and run it in a different environment. For example, we may want to run the step through a different process or distribute it to multiple machines to parallelise it.
+
+We may also want to control the inputs to the identify step, so there is a possibility to run a single locator through multiple pipelines with different configuration. 
+
+**Question** 
+
+* If we serialize a locator built upon a file-like object, how do we serialize this? It would involve dumping the stream to a file. 
+  * Do we get enough benefit out of this complexity? 
+
+
+
 
 [magic]: https://pypi.org/project/filemagic/
