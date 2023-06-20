@@ -1,8 +1,8 @@
 Welcome to the sfdata wiki!
 
 
-* [Read](./Step-1---Read.md)
-* Identify
-* Conform
-* Normalise
-* Validate
+1. [Read](./Step-1---Read)
+1. Identify
+1. Conform
+1. Normalise
+1. Validate
