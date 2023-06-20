@@ -108,7 +108,63 @@ We may also want to control the inputs to the identify step, so there is a possi
 * If we serialize a locator built upon a file-like object, how do we serialize this? It would involve dumping the stream to a file. 
   * Do we get enough benefit out of this complexity? 
 
+So, what would we expect to see? Trying to visualise these - the locators here are 
+dumped so we can see the content - if accessed directly they would have a reference to the file.
 
+``` python
+# Read a CSV file from local filesystem
+stream = pipeline_read("data.csv")
+
+[
+    {
+        "type": "TableLocator",
+        "source": {
+            "type": "file",
+            "filename": "/full/path/to/file/data.csv",
+        }
+        "url": "file:///full/path/to/file/data.csv",
+        "content_type": "text/csv",
+    }
+]
+```
+
+or from Excel:
+
+``` python
+# Read a CSV file from local filesystem
+stream = pipeline_read("data.xlsx")
+
+[
+    {
+        "type": "TableLocator",
+        "source": {
+            "type": "excel",
+            "subtype": "worksheet",
+            "filename": "/full/path/to/file/data.xlsx",
+            "sheet_name": "Sheet1",
+        }
+        "url": "file:///full/path/to/file/data.xlsx#Sheet1",
+        "content_type": "teapplication/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    },
+    {
+        "type": "TableLocator",
+        "source": {
+            "type": "excel",
+            "subtype": "table",
+            "filename": "/full/path/to/file/data.xlsx",
+            "table_name": "Table1",
+        }
+        "url": "file:///full/path/to/file/data.xlsx#Table1",
+        "content_type": "teapplication/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    },
+]
+```
+
+(In this case I think the URL format works as I believe tables and sheets cannot have the same name - but this is one to check)
+
+Why do we need the URL - it's clearly a useful feature to be able to directly reference a sub-component of a file if known a-priori. We do not need both the source and url in theory, but though it would be useful to expand here as a complete example and we can consider pros and cons.
+
+The examples above are just illustrative rather than a specification. 
 
 
 [magic]: https://pypi.org/project/filemagic/
