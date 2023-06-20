@@ -19,3 +19,48 @@ In addition, some formats can have multiple datasources in a single file. For ex
 
 * How is runtime configuration merged with schema configuration? For example, `skip-lines` would rarely be part of the actual schema (although in some cases it may always be present) but we know that for the current run we want to skip 2 lines. (There are lots of examples like this). How do we merge these multiple configurations?
 
+* Do we support other container formats, such as a folder reference, a ZIP file, etc.?
+
+## Developer Experience
+
+There seems to be to clear use-cases that we have encountered so far. In both of the examples here I'm going to say file, so worth reading the section on [What is a File](What_is_a_File.md) first.
+
+### 1. I have a file, I want to know what's in it
+
+This is basically only the first part which deals with identification. When we open a file, there may be some metadata with it, such as filename or content type. These can be used as hints as to how we should open and process the file. We can additionally try to find the content type through the [file magic][magic]. File extension is not a reliable way to determine the content type, but can be used as a hint. Often just trying several method in sequence is the best way to go, although also probably the slowest. 
+
+Many of these would require the file to be re-opened, which seems a barrier to accept anything that can only be read once, such as an HTTP stream. 
+
+**ISSUE**: Can we allow streams? If so, how do we handle the fact that we may need to read the file multiple times? Buffer in memory can be problematic for large files, but caching to disk could be an data protection issue.
+
+Having discovered the file-type, we will need to open it to discover the contents. The contents will depend on the format, but will include:
+
+* a single table
+* a single hierarchical structure
+* multiple tables (e.g. worksheets or tables in Excel)
+* other 'files' such as from a folder or zip file
+
+Thus this command is likely to discover multiple, and in some cases duplicate, sources of data.
+
+So the output of this step returns a set of DataLocators, either TableLocator or HierarchicalLocator. 
+
+These are basically a reference to a file, and a reference to the data within that file. The data is not read at this point, but the locator should be enough to read the data, including the format of the container.
+
+** Questions**
+
+ * What is the difference? Do we need two?
+ * Should we be able to easily extend? Other possible sources could be a SQL query, a Sharepoint list, the EXIF data from an image, etc. 
+
+The reason we have this step is that in many cases this is already enough to filter out the data we don't want. For example, if we are only interested in CSV files, we can filter out all the other files. If we are only interested in a particular worksheet in an Excel file, we can filter out the others.
+
+Something like this:
+
+``` python
+
+def pipeline_read(file: str | ?, metadata: Mapping<str, str>, configuration?) -> Iterable<DataLocator>:
+    pass
+
+```
+
+
+[magic]: https://pypi.org/project/filemagic/
