@@ -164,6 +164,40 @@ stream = pipeline_read("data.xlsx")
 
 Why do we need the URL - it's clearly a useful feature to be able to directly reference a sub-component of a file if known a-priori. We do not need both the source and url in theory, but though it would be useful to expand here as a complete example and we can consider pros and cons.
 
+
+And here's a crazy use-case that I have no idea if we'd ever want to support, but it's an interesting one to think about:
+
+``` python
+stream = pipeline_read("data.xml", configuration={"xpath": "/Message/Children/Child"})
+
+[
+    {
+        "type": "HierarchicalLocator",
+        "source": {
+            "type": "xml",
+            "subtype": "xpath",
+            "filename": "/full/path/to/file/data.xml",
+            "xpath": "/Message/Children/Child[0]",
+        }
+        "url": "file:///full/path/to/file/data.xml#/Message/Children/Child[0]",
+        "content_type": "text/xml",
+    },
+    {
+        "type": "HierarchicalLocator",
+        "source": {
+            "type": "xml",
+            "subtype": "xpath",
+            "filename": "/full/path/to/file/data.xml",
+            "xpath": "/Message/Children/Child[1]",
+        }
+        "url": "file:///full/path/to/file/data.xml#/Message/Children/Child[1]",
+        "content_type": "text/xml",
+    },
+    ...
+]
+```
+
+
 The examples above are just illustrative rather than a specification. 
 
 
