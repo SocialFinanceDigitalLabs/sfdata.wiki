@@ -1,7 +1,7 @@
 Welcome to the sfdata wiki!
 
 
-* Read
+* [Read](./Step-1---Read.md)
 * Identify
 * Conform
 * Normalise
