@@ -65,8 +65,8 @@ Here are some of the issues we commonly see:
 
 ## The Stages of the Common Framework
 The common approach we'll use can be broken into the following steps:
-1. [Ingest](./Step-1-Read)
+1. [Ingest](./Step-1-Ingest)
 1. [Identification](./Step-2-Identify)
-1. Field Standardisation
-1. Data Type Conversion
+1. [Data Type Conversion](./Step-3-Convert)
+1. [Record Normalisation](./Step-4-Normalise)
 1. Validation
