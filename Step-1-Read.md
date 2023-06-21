@@ -27,7 +27,7 @@ There seems to be to clear use-cases that we have encountered so far. In both of
 
 ### 1. I have a file, I want to know what's in it
 
-This is basically only the first part which deals with identification. When we open a file, there may be some metadata with it, such as filename or content type. These can be used as hints as to how we should open and process the file. We can additionally try to find the content type through the [file magic][magic]. File extension is not a reliable way to determine the content type, but can be used as a hint. Often just trying several method in sequence is the best way to go, although also probably the slowest. 
+This is only the first part which deals with identification. When we open a file, there may be some metadata with it such as filename or content type. These can be used as hints as to how we should open and process the file. We can additionally try to find the content type through the [file magic][magic]. File extension is not a reliable way to determine the content type, but can be used as a hint. Often just trying several methods in sequence is the best way to go, although also probably the slowest. 
 
 Many of these would require the file to be re-opened, which seems a barrier to accept anything that can only be read once, such as an HTTP stream. 
 
@@ -42,7 +42,7 @@ Having discovered the file-type, we will need to open it to discover the content
 
 Thus this command is likely to discover multiple, and in some cases duplicate, sources of data.
 
-So the output of this step returns a set of DataLocators, either TableLocator or HierarchicalLocator. 
+So the output of this step returns a set of DataLocators: either TableLocator or HierarchicalLocator. 
 
 These are basically a reference to a file, and a reference to the data within that file. The data is not read at this point, but the locator should be enough to read the data, including the format of the container.
 
