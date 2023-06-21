@@ -1,6 +1,6 @@
 # Pipeline Step 1 - Read
 
-The first step of our 'common' pipeline, called 'read', but is actually a bit broader. It covers how to go from a "file" or a reference to a "file" to a stream of data.
+The first step of our 'common' pipeline, called 'read', but is actually a bit broader. It covers how to go from a "file" or a reference to a stream of data.
 
 Exactly what this stream contains depends largely on the type of file and the type of data, but basically it covers two clear types of data:
 
