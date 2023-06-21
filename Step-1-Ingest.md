@@ -23,7 +23,7 @@ In addition, some formats can have multiple datasources in a single file. For ex
 
 ## Developer Experience
 
-There seems to be to clear use-cases that we have encountered so far. In both of the examples here I'm going to say file, so worth reading the section on [What is a File](What-is-a-File.md) first.
+There seems to be to clear use-cases that we have encountered so far. In both of the examples here I'm going to say file, so worth reading the section on [What is a File](../What-is-a-file) first.
 
 ### 1. I have a file, I want to know what's in it
 
