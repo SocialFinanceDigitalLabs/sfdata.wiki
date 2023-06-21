@@ -11,7 +11,7 @@ In addition, some formats can have multiple datasources in a single file. For ex
 
 **DECISIONS**
 
-* What do we support for Excel - multiple sheets definitely - what about tables. They are very useful, but not something we widely see. Tables are nested within a sheet - what do we do in these cases as we don't want to duplicate the data. 
+* What do we support for Excel? Multiple sheets definitely, but what about tables? They are very useful, but not something we widely see. Tables are nested within a sheet. What do we do in these cases as we don't want to duplicate the data?
 
 * We quite commonly find, both in CSV and Excel, that there are multiple headers in a file, or even some pre-amble text. Ideally people would mark-up the data using an Excel table in these circumstances, but as Excel forces you (sensibly) to only have one header row for a table, this is often not the way it's done. We can with a reasonable amount of success detect this - often the header is the  first "full" line in the file (first line with the same length as the max length seen in the table). We should also allow people to specify a `skip-lines` value in the configuration for running the pipeline where this is known apriori.
 
