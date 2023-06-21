@@ -61,8 +61,8 @@ Here are some of the issues we commonly see:
 * Non-adherence to XML Schema
 
 
-## Pipeline Steps
-
+## The Stages of the Common Framework
+The common approach we'll use can be broken into the following steps:
 1. [Read](./Step-1-Read)
 1. [Identify](./Step-2-Identify)
 1. Conform
