@@ -49,6 +49,8 @@ Here are some of the issues we commonly see:
 * Duplicate columns
 * Missing columns
 * Extra columns
+* Columns from multiple tables in the same sheet (wide format)
+* Columns belonging to the same table in different sheets (long format)
 * Dates stored as text - in a variety of formats (even varying within the same file and between columns)
 * Numbers stored as text
 * Integers stored as floats
@@ -63,8 +65,8 @@ Here are some of the issues we commonly see:
 
 ## The Stages of the Common Framework
 The common approach we'll use can be broken into the following steps:
-1. [Read](./Step-1-Read)
-1. [Identify](./Step-2-Identify)
-1. Conform
-1. Normalise
-1. Validate
+1. [Ingest](./Step-1-Read)
+1. [Identification](./Step-2-Identify)
+1. Field Standardisation
+1. Data Type Conversion
+1. Validation
