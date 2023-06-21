@@ -32,7 +32,7 @@ def pipeline_identify(stream: Iterable<DataLocator>, schema: Schema, configurati
 
 This step now returns a series of events describing the data. It may be tempting to expand the data all the way down to each cell for a tabular format, but to be honest we have found that this can lead to poor performance. This may be down to the implementation in question though, so this should be investigated and ways of optimising should be considered. 
 
-The examples below are again just illustrative rather than a specification.
+The examples below are again just illustrative rather than a specification. All the examples assume that the schema have unique field ids. This may be achieved by including a table namespace - I just haven't done that for these examples. In the actual implementation the field references are likely to be references to objects rather than just identifiers.
 
 ## Examples
 
@@ -133,3 +133,62 @@ A hierarchical example might look like this:
 ```
 
 At this stage we have a representation of the data as it is in the file. 
+
+## Advanced Functionality
+
+The RTOF specification allows for multiple records to be included in the same sheet. RTOF have some one-to-many relationships
+in the data, and for some users inputting data accross sheets is difficult, so we do allow for a "wide" format that includes
+the relationship. Consider the following functionality:
+
+```csv
+id, name, address, home_phone, mobile_phone
+1, John Smith, 1 High Street, 01234 567890, 07890 123456
+```
+
+There are two different tables here, person and phone:
+
+Person:
+  * id [primary key]
+  * name
+  * address
+
+Phone:
+  * person_id [primary key, foreign key to person.id]
+  * phone_type [primary key]
+  * phone_number
+
+In RTOF we allow a very specific format for this where a "group" of columns belonging to a sub entity must have the standard field name with a shared suffix, re-writing the example above slightly, we get:
+
+```csv
+id, name, address, phone_type_1, phone_number_1, phone_type_2, phone_number_2
+1, John Smith, 1 High Street, home, 01234 567890, mobile, 07890 123456
+```
+
+This is a very specific format, and it's not always easy to use, but it does allow for a single sheet to contain multiple records. There are probably more general forms of this that we could support, but we can consider this a stretch goal.
+
+```python
+[
+    StartTableEvent(url="file://data/people.csv"),
+    StartHeaderEvent(),
+    CellEvent(value="id", column_index=0, field_id='id'),
+    CellEvent(value="name", column_index=1, field_id='name'),
+    CellEvent(value="address", column_index=2, field_id='address'),
+    CellEvent(value="phone_type_1", column_index=3, field_id='phone_type', field_group="_1"),
+    CellEvent(value="phone_number_1", column_index=4, field_id='phone_number', field_group="_1"),
+    CellEvent(value="phone_type_2", column_index=5, field_id='phone_type', field_group="_2"),
+    CellEvent(value="phone_number_2", column_index=6, field_id='phone_number', field_group="_2"),
+    EndHeaderEvent(),
+    StartRowEvent(row_index=0),
+    CellEvent(value="1", column_index=0, field_id='id'),
+    CellEvent(value="John Smith", column_index=1, field_id='name'),
+    CellEvent(value="1 High Street", column_index=2, field_id='address'),
+    CellEvent(value="home", column_index=3, field_id='phone_type', field_group="_1"),
+    CellEvent(value="01234 567890", column_index=4, field_id='phone_number', field_group="_1"),
+    CellEvent(value="mobile", column_index=5, field_id='phone_type', field_group="_2"),
+    CellEvent(value="07890 123456", column_index=6, field_id='phone_number', field_group="_2"),
+    EndRowEvent(row_index=0),
+    EndTableEvent(url="file://data/people.csv"),
+]
+
+```
+
