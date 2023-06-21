@@ -24,7 +24,7 @@ Although we provide a template for people to fill in, they often don't use it. I
 
 ### I'm a data scientist and I want to do some quick visualisations on a standard dataset
 
-The dataset consists of about 8 different tables, and I want to point the tool at a folder and get a set of named dataframes back that I can use for analysis. 
+The dataset consists of about 8 different tables, including one file in XML, and I want to point the tool at a folder and get a set of named dataframes back that I can use for analysis. 
 
 ### I'm an engineer and I'm writing a data pipeline
 
