@@ -34,7 +34,8 @@ As part of the pipeline I'm expecting to find a set of files in an upload folder
 
 I'm not sure what's in it - but I've opened it up and it looks ok, if a bit messy. There some descriptive text before the data starts, and the column names are in the second row. I need to be able to quickly identify the columns and get the data into a format that I can use for my analysis. I could do this manually, but I would also like it to be repeatable so that I can store the original file as well as the cleaned file for anyone who needs to repeat the analysis. I'd also like some basic data quality reports that I can send back to the client, such as the number of empty fields, the variabiliity in each column etc. (there are several off the shelf tools that does this - but I want to make it simple to run those)
 
-
+## The Stages of the Common Framework
+The common approach we'll use can be broken into the following steps:
 1. [Read](./Step-1-Read)
 1. [Identify](./Step-2-Identify)
 1. Conform
