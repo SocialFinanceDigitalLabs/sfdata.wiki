@@ -46,9 +46,9 @@ So the output of this step returns a set of DataLocators: either TableLocator or
 
 These are basically a reference to a file, and a reference to the data within that file. The data is not read at this point, but the locator should be enough to read the data, including the format of the container.
 
-** Questions**
+**Questions**
 
- * What is the difference? Do we need two?
+ * What is the difference? Do we need two DataLocators?
  * Should we be able to easily extend? Other possible sources could be a SQL query, a Sharepoint list, the EXIF data from an image, etc. 
 
 The reason we have this step is that in many cases this is already enough to filter out the data we don't want. For example, if we are only interested in CSV files, we can filter out all the other files. If we are only interested in a particular worksheet in an Excel file, we can filter out the others.
