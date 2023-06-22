@@ -131,7 +131,7 @@ stream = pipeline_read("data.csv")
 or from Excel:
 
 ``` python
-# Read a CSV file from local filesystem
+# Read an excel file from local filesystem
 stream = pipeline_read("data.xlsx")
 
 [
