@@ -6,7 +6,7 @@ There are several different approaches that can be taken, and it does depend on 
 
 * Filename Match - sometimes filenames follow a standard pattern, and using a regular expression or glob pattern one can match the filename to a known record type. Regular expressions can also be used to extract additional metadata from a filename/filepath such as the organisation, date, etc.
 
-* Worksheet Match - in Excel files, the worksheet name can be used to match to a known record type. This is often used when there are multiple worksheets in a file, and each worksheet represents a different record type.
+* URL Match - from [Step 1](./Step-1-Ingest) we have a URL for each data source. In addition to the filename, the URL may contain additional metadata that can be used to match to a known record type, such as the full file-path and the hash fragment including the name of a worksheet or a table. 
 
 * Header Match - in tabular files, the header row can be used to match to a known record type. The biggest problem with this approach is when headers are inconsistently used. We often find additional spaces and other characters in headers meaning we don't have a direct match. This match type needs to be able to handle some fuzziness.
 
