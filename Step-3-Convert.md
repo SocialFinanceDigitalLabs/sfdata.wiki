@@ -4,7 +4,7 @@ We now have a stream of 'data cells' with a reference to the specification for t
 
 Other reasons for doing it here is that in case of duplicate records appearing in the file, we may reduce the number of collisions (different value for the same key) by converting the data to a more canonical form.
 
-Typical convers here are converting strings to numbers, dates, booleans, etc. as well as matching of strings to a controlled vocabulary (categorical). We may also want to do some data cleaning here, such as removing leading and trailing whitespace, or removing characters that are not allowed in the data.
+Typical converters here are converting strings to numbers, dates, booleans, etc. as well as matching of strings to a controlled vocabulary (categorical). We may also want to do some data cleaning here, such as removing leading and trailing whitespace, or removing characters that are not allowed in the data.
 
 This step is probably one of the most configurable in that depending on the end result we may treat the same data in very different ways. An obvious example is between lenient and strict processing. For some uses, we can only accept exact values, i.e. we throw away anything that doesn't match the specification. However, for other cases this may not matter at all, and in fact we need to see all the records no matter what their content is.
 
