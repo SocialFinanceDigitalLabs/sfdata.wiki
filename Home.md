@@ -70,3 +70,9 @@ The common approach we'll use can be broken into the following steps:
 1. [Data Type Conversion](./Step-3-Convert)
 1. [Record Normalisation](./Step-4-Normalise)
 1. Validation
+
+## Other Key Concepts
+
+1. [Schema](./What-is-a-Schema)
+1. [Profile](./What-is-a-Profile)
+1. [Metadata](./What-is-the-Metadata)
