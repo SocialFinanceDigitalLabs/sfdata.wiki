@@ -14,3 +14,79 @@ Having identified the key for each natural grouping of datapoints within the dat
 
 At the end of this step, the data has been reduced to a number of individual records that each have a unique key and a set of fields as defined by the schema for that type of record. 
 
+## Tabular Example
+
+For a tabular example, this typically involves "collecting" (grouping) each row in an input table and finding the key(s) within
+that row. 
+
+Take the following example:
+
+Assuming we have the following schema:
+
+```yaml
+records:
+    person:
+        id:
+            type: int
+            primary_key: true
+        name:
+            type: string
+        address:
+            type: string
+    phone:
+        person_id:
+            type: int
+            primary_key: true
+            foreign_key: person.id
+        type:
+            primary_key: true
+            type: string
+        number:
+            type: string
+```
+
+And the following input data:
+
+| id | name | address | phone_type_1 | phone_number_1 | phone_type_2 | phone_number_2 |
+|----|------|---------|------------|--------------|--|----------------|
+| 1  | John Smith | 1 High Street | home | 01234 567890 | mobile | 07890 123456 |
+
+
+```python
+    StartRowEvent(row_index=0),
+    ValueEvent(value=1, column_index=0, field_id='person.id'),
+    ValueEvent(value="John Smith", column_index=1, field_id='person.name'),
+    ValueEvent(value="1 High Street", column_index=2, field_id='person.address'),
+    ValueEvent(value="home", column_index=3, field_id='phone.type', field_group="_1"),
+    ValueEvent(value="01234 567890", column_index=4, field_id='phone.number', field_group="_1"),
+    ValueEvent(value="mobile", column_index=5, field_id='phone.type', field_group="_2"),
+    ValueEvent(value="07890 123456", column_index=6, field_id='phone.number', field_group="_2"),
+    EndRowEvent(row_index=0),
+```
+
+As we collect this row, we find two different record types: person and phone. We also find two groups of records, _1 and _2 as well as the ungrouped ones. 
+
+Based on this information, we can step through the records:
+
+* record=person field=id value=1
+  * this is a key field, we can skip for now
+* record=person field=name value="John Smith"
+  * check the current row to see if we have all the PKs for the person record. 
+  * We do. 
+  * Get or create that record and set the name field to "John Smith"
+* record=person field=address value="1 High Street"
+  * check the current row to see if we have all the PKs for the person record. 
+  * We do. 
+  * Get or create that record and set the address field to "1 High Street".
+* record=phone field=type value="home"
+  * this is a key field, we can skip for now
+* record=phone field=number group="_1" value="01234 567890"
+  * check the current row to see if we have all the PKs for the phone record in group _1 or ungrouped. 
+  * We have type, but not person_id 
+  * however, person_id is a foreign key to person.id which we do have
+  * we can get the person record and use that. Get or create that record and set the number field to "01234 567890"
+* etc ...
+
+
+
+
