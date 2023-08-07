@@ -6,6 +6,21 @@ This is probably the idea example which should be simple to process. There the s
 
 (In these examples the type could also be a primary key if only one phone number of each type is allowed - but let's assume you can have multiple mobiles for example)
 
+The relational structure for these examples are:
+
+Person:
+
+| id | name | address |
+|----|------|---------|
+| 1  | John Smith | 1 High Street |
+
+Phone:
+
+| id | person_id | type | number |
+|----|-----------|------|--------|
+| 1  | 1         | home | 01234 567890 |
+| 2  | 1         | mobile | 07890 123456 |
+
 ```yaml
 records:
   "1":
