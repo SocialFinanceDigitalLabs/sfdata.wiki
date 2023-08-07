@@ -73,18 +73,18 @@ Based on this information, we can step through the records:
 * record=person field=name value="John Smith"
   * check the current row to see if we have all the PKs for the person record. 
   * We do. 
-  * Get or create that record and set the name field to "John Smith"
+  * Get or create Person(id=1) and set the name field to "John Smith"
 * record=person field=address value="1 High Street"
   * check the current row to see if we have all the PKs for the person record. 
   * We do. 
-  * Get or create that record and set the address field to "1 High Street".
+  * Get or create Person(id=1) and set the address field to "1 High Street".
 * record=phone field=type value="home"
   * this is a key field, we can skip for now
 * record=phone field=number group="_1" value="01234 567890"
   * check the current row to see if we have all the PKs for the phone record in group _1 or ungrouped. 
   * We have type, but not person_id 
   * however, person_id is a foreign key to person.id which we do have
-  * we can get the person record and use that. Get or create that record and set the number field to "01234 567890"
+  * Get or create Phone(person_id=1, type="phone") record and set the number field to "01234 567890"
 * etc ...
 
 
