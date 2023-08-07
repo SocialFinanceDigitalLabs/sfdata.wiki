@@ -1,5 +1,3 @@
-# Examples - Hierarchicial Data
-
 Here are some examples of hierarchical data that may be a bit more complex to turn into relational data.
 
 ## Example 1 - Nested Records with keys
@@ -82,9 +80,9 @@ records:
       number: 07890 123456
     companyID: 1
     companyPersonID: 1
- ```
+```
 
- ## Example 6 - Nested ID
+## Example 6 - Nested ID
 
 ```yaml
 records:
@@ -99,4 +97,37 @@ records:
     - type: mobile
       number: 07890 123456
 ```
+
+## XML Attributes
+
+```xml
+<records>
+  <record id="1">
+    <name>John Smith</name>
+    <address>1 High Street</address>
+    <phone id="1">
+      <type>home</type>
+      <number>01234 567890</number>
+    </phone>
+    <phone id="2">
+      <type>mobile</type>
+      <number>07890 123456</number>
+    </phone>
+  </record>
+```
+
+## XML Attributes and Nested List
+
+In this case we have a field called `number` which is not expressed directly in the XML.
+
+```xml
+<records>
+  <record id="1">
+    <name>John Smith</name>
+    <address>1 High Street</address>
+    <phones>
+      <phone type="home">01234 567890</phone>
+      <phone type="mobile">07890 123456</phone>
+    </phones>
+  </record>
 
