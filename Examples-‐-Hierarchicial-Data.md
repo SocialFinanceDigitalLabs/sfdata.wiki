@@ -1,4 +1,4 @@
-Here are some examples of hierarchical data that may be a bit more complex to turn into relational data.
+Here are some examples of hierarchical data that may be a bit more complex to turn into relational data. There's also a schema for each example where the `type` of each field and other possible variables have been hidden for simplification.
 
 ## Example 1 - Nested Records with keys
 
@@ -21,6 +21,8 @@ Phone:
 | 1  | 1         | home | 01234 567890 |
 | 2  | 1         | mobile | 07890 123456 |
 
+### dataset
+
 ```yaml
 records:
   "1":
@@ -35,7 +37,37 @@ records:
         number: 07890 123456
 ```
 
+### schema
+
+We can use `key()` to indicate that the path of an element should be it's key (the `id` in this case).
+
+```yaml
+records:
+  person:
+    path: records/*
+      fields:
+        id:
+          path: key()
+          primary_key: true
+        name:
+          path: name
+        address:
+          path: address
+  phone:
+    path: records/*/phone
+      fields:
+        id:
+          path: key()
+          primary_key: true
+        type:
+          path: type
+        number:
+          path: number
+```
+
 ## Example 2 - Nested Records with no keys
+
+### dataset
 
 ```yaml
 records:
@@ -51,9 +83,39 @@ records:
         number: 07890 123456
  ```
 
+### schema
+
+In this case, `id` has it's one identifier, so the path follows the same logic as the other fields.
+
+```yaml
+records:
+  person:
+    path: records/*
+      fields:
+        id:
+          path: id
+          primary_key: true
+        name:
+          path: name
+        address:
+          path: address
+  phone:
+    path: records/*/phone
+      fields:
+        id:
+          path: id
+          primary_key: true
+        type:
+          path: type
+        number:
+          path: number
+```
+
 ## Example 3 - No ID
 
-In this case we have to use an ID generator, e.g. the SHA of the record. 
+In this case we have to use an ID generator, e.g. the SHA of the record or an uuid. 
+
+### dataset
 
 ```yaml
 records:
@@ -67,7 +129,37 @@ records:
         number: 07890 123456
  ```
 
+### schema
+
+If we want to use an uuid generator for the phone `id`, the schema would be something like:
+
+```yaml
+records:
+  person:
+    path: records/*
+      fields:
+        id:
+          path: id
+          primary_key: true
+        name:
+          path: name
+        address:
+          path: address
+  phone:
+    path: records/*/phone
+      fields:
+        id:
+          primary_key: true
+          generator: uuid
+        type:
+          path: type
+        number:
+          path: number
+```
+
 ## Example 4 - ID after nested records
+
+### dataset
 
 ```yaml
 records:
@@ -81,8 +173,13 @@ records:
     id: 1
  ```
 
+### schema
+
+The schema in this example would be the same as in the example 3.
+
 ## Example 5 - Composite ID
 
+### dataset
 
 ```yaml
 records:
@@ -97,7 +194,40 @@ records:
     companyPersonID: 1
 ```
 
+### schema
+
+```yaml
+records:
+  person:
+    path: records/*
+      fields:
+        companyID:
+          path: companyID
+          primary_key: true
+        companyPersonID:
+          path: companyPersonID
+          primary_key: true
+        name:
+          path: name
+        address:
+          path: address
+  phone:
+    path: records/*/phone
+      fields:
+        id:
+          generator: uuid
+          primary_key: true
+        type:
+          path: type
+        number:
+          path: number
+```
+
+
+
 ## Example 6 - Nested ID
+
+### dataset
 
 ```yaml
 records:
@@ -112,6 +242,36 @@ records:
     - type: mobile
       number: 07890 123456
 ```
+
+### schema
+
+```yaml
+records:
+  person:
+    path: records/*
+      fields:
+        unique_id:
+          path: identifiers/unique_id
+          primary_key: true
+        other_id:
+          path: identifiers/other_id
+          primary_key: true
+        name:
+          path: name
+        address:
+          path: address
+  phone:
+    path: records/*/phone
+      fields:
+        id:
+          generator: uuid
+          primary_key: true
+        type:
+          path: type
+        number:
+          path: number
+```
+
 
 ## XML Attributes
 
@@ -135,6 +295,8 @@ records:
 
 In this case we have a field called `number` which is not expressed directly in the XML.
 
+### dataset
+
 ```xml
 <records>
   <record id="1">
@@ -145,4 +307,32 @@ In this case we have a field called `number` which is not expressed directly in 
       <phone type="mobile">07890 123456</phone>
     </phones>
   </record>
+```
 
+### schema
+
+to identify xml attributes we can use the `@` notation in the path. If we just want to reference the text in a particular node, we can just use the `.` notation.
+
+```yaml
+records:
+  person:
+    path: records/record
+      fields:
+        id:
+          path: @id
+          primary_key: true
+        name:
+          path: name
+        address:
+          path: address
+  phone:
+    path: records/record/phones/phone
+      fields:
+        id:
+          generator: uuid
+          primary_key: true
+        type:
+          path: @type
+        number:
+          path: .
+```
